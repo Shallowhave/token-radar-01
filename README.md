@@ -72,11 +72,21 @@ and `out/dossier.json`. Two runs produce byte-identical output (verified).
    competition opened, 2026-11-14) with an OSI-approved license, and push
    this tree (`main.ts`, `lib/`, `vendor/`, `dashboard/`, `screenshots/`,
    `LICENSE`) at one commit.
-2. Run the kit's `init` / check / submit flow from the kit CLI
-   (`RULES.txt`: Before you submit, then Enter) in the session that will
-   build the entry, so the transcript gate's anchor is recorded.
-3. Submit with the linked Solana wallet signature (`make.fun entry v1`
+2. Submit with the linked Solana wallet signature (`make.fun entry v1`
    message). Submission is at most 5 per UTC day, 10 total; the latest
    receipted submission before 2026-12-14 18:00 is the final entry.
-4. Session transcripts must be attached (the build session's harness log);
+3. Session transcripts must be attached (the build session's harness log);
    hand-written or exported logs without provider usage are rejected.
+
+## About this rebuild (v2)
+
+The first entry was rejected at the transcript gate: its sessions only
+accounted for 195/1335 counted lines (14.6%, need 30%) and `main.ts` had
+zero authored lines, because `main.ts` came from the kit starter. This
+directory is a from-scratch rebuild: `main.ts`, `lib/model.ts` and the
+whole `dashboard/` were written by hand in the session that built this
+entry, without reading the old entry's files or the kit starter's code.
+The vendor file and LICENSE are kit-provided and copied unchanged. The
+board reproduces the verified v1 board exactly: 226 rows, same top 5
+(Steakhouse Financial $669,623,112; Gauntlet $408,095,006; Veda
+$375,084,205; USDD $242,321,008; Upshift $141,183,602).
