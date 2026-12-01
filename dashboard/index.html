@@ -1,14 +1,68 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="masthead">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Pre-token protocols from the sealed 14 Nov 2026 snapshot, ranked by
+    implied value if they issued a token. No token recorded, no name favoured:
+    the same formula scores every row.</p>
+  </div>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section class="spotlight" id="spotlight" aria-label="Top three"></section>
+
+<section class="worked" id="worked" aria-label="Worked model example"></section>
+
+<section class="controls" aria-label="Filters">
+  <input id="search" type="search" placeholder="Search name or slug" aria-label="Search">
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="name">Sort: name</option>
+  </select>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Token status">
+  <button id="tabPre" class="tab active" role="tab" aria-selected="true">Pre-token</button>
+  <button id="tabLive" class="tab" role="tab" aria-selected="false">Live token</button>
+</div>
+
+<p class="count" id="count"></p>
+
+<div class="live-note" id="liveNote" hidden></div>
+
+<main class="layout">
+  <table class="board" id="board">
+    <thead>
+      <tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th><th></th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <p class="detail-empty">Select a protocol to see its model breakdown and farm plan.</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>Model radar-2: implied = 30% of TVL &times; growth &times; maturity &times;
+  chain breadth &times; reporting. Growth is the 7-day change clamped to
+  &minus;80%..+150% at weight 0.8; maturity runs 0.55 at listing to 1.00 after
+  four years; breadth adds 3% per extra chain up to five; a missing 7-day
+  change costs 3%. Snapshot as of 14 Nov 2026; floor $50,000,000.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
